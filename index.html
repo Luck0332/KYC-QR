@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือการยืนยันตัวตน (KYC) — Liberix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:      #00C9B1;
+      --teal-dk:   #009E8E;
+      --teal-bg:   #E6FAF8;
+      --navy:      #1B2A4A;
+      --navy-dk:   #0D1B2A;
+      --slate:     #4A5568;
+      --muted:     #718096;
+      --border:    #E2E8F0;
+      --bg:        #F7FAFC;
+      --white:     #FFFFFF;
+      --amber:     #D97706;
+      --amber-bg:  #FFFBEB;
+      --blue:      #2563EB;
+      --blue-bg:   #EFF6FF;
+      --green:     #16A34A;
+      --green-bg:  #F0FFF4;
+      --red:       #DC2626;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    .topnav {
+      background: var(--navy-dk);
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,.4);
+    }
+    .topnav-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+    .topnav-icon {
+      width: 28px; height: 28px; background: var(--teal); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .topnav-icon svg { width: 15px; height: 15px; }
+    .topnav-name { color: #fff; font-weight: 700; font-size: 1rem; }
+    .topnav-tag {
+      font-size: .7rem; font-weight: 700; letter-spacing: .4px;
+      color: var(--teal); background: rgba(0,201,177,.15);
+      border: 1px solid rgba(0,201,177,.4);
+      padding: 3px 10px; border-radius: 20px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(150deg, var(--navy-dk) 0%, #1B3A5C 100%);
+      color: #fff; text-align: center;
+      padding: 52px 20px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(0,201,177,.17) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--teal); border: 1px solid rgba(0,201,177,.45);
+      font-size: .76rem; font-weight: 700; letter-spacing: .4px;
+      padding: 4px 13px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
+      font-weight: 700; line-height: 1.3; margin-bottom: 12px;
+    }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    .hero p {
+      color: rgba(255,255,255,.68); font-size: clamp(.9rem, 2.5vw, 1rem);
+      max-width: 480px; margin: 0 auto 28px;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: var(--teal); color: var(--navy-dk);
+      font-weight: 700; font-size: .95rem;
+      padding: 13px 28px; border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,201,177,.4);
+      transition: background .2s, transform .15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero-btn:hover { background: var(--teal-dk); transform: translateY(-2px); }
+    .hero-btn:active { transform: translateY(0); }
+
+    /* ── PHASE STRIP ── */
+    .phase-strip {
+      background: var(--white); border-bottom: 1px solid var(--border);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .phase-inner {
+      display: flex; align-items: center;
+      padding: 16px 20px;
+      min-width: max-content;
+      max-width: 700px; margin: 0 auto;
+    }
+    .ph-item {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      min-width: 72px;
+    }
+    .ph-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid var(--border); background: var(--white);
+      font-size: .78rem; font-weight: 700; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ph-item.on .ph-dot {
+      background: var(--teal); border-color: var(--teal); color: var(--navy-dk);
+      box-shadow: 0 0 0 4px rgba(0,201,177,.2);
+    }
+    .ph-lbl { font-size: .65rem; color: var(--muted); text-align: center; line-height: 1.3; }
+    .ph-item.on .ph-lbl { color: var(--teal-dk); font-weight: 600; }
+    .ph-line { width: 28px; height: 2px; background: var(--border); flex-shrink: 0; }
+
+    /* ── PAGE WRAP ── */
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+    /* ── SECTION HEADING ── */
+    .sec-hd { text-align: center; padding: 40px 0 6px; }
+    .sec-chip {
+      display: inline-block;
+      background: var(--teal-bg); color: var(--teal-dk);
+      font-size: .7rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+      padding: 3px 11px; border-radius: 20px; margin-bottom: 8px;
+    }
+    .sec-hd h2 { font-size: clamp(1.25rem, 4vw, 1.5rem); font-weight: 700; margin-bottom: 5px; }
+    .sec-hd p  { color: var(--slate); font-size: .9rem; }
+
+    /* ── WALKTHROUGH CARD ── */
+    .wt {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; margin: 24px 0;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,.05);
+    }
+
+    /* card header */
+    .wt-hd {
+      display: flex; align-items: center; gap: 11px;
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .wt-num {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: var(--teal); color: var(--navy-dk);
+      font-weight: 800; font-size: .85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wt-hd-text {}
+    .wt-hd-title { font-size: .97rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
+    .wt-hd-sub   { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+    /* card body — stacked by default (mobile-first), side-by-side on wide screens */
+    .wt-body {
+      display: flex; flex-direction: column;
+    }
+    @media (min-width: 700px) {
+      .wt-body { flex-direction: row; }
+    }
+
+    /* image pane */
+    .wt-img {
+      background: #EDF0F5;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 16px;
+    }
+    @media (min-width: 700px) {
+      .wt-img {
+        width: 52%; flex-shrink: 0;
+        border-right: 1px solid var(--border);
+        padding: 20px;
+        align-items: flex-start;
+      }
+    }
+    .wt-img img {
+      width: 100%; display: block;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.13);
+    }
+
+    /* annotations pane */
+    .wt-ann {
+      padding: 18px 18px 20px;
+      flex: 1;
+    }
+    .ann-label {
+      font-size: .68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .6px; color: var(--muted); margin-bottom: 12px;
+    }
+
+    /* field row */
+    .fr {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .fr:last-of-type { border-bottom: none; }
+    .fr-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 6px;
+    }
+    .c-teal   { background: var(--teal); }
+    .c-amber  { background: var(--amber); }
+    .c-red    { background: var(--red); }
+    .c-green  { background: var(--green); }
+    .fr-name  { font-size: .88rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
+    .fr-desc  { font-size: .82rem; color: var(--slate); margin-top: 3px; line-height: 1.55; }
+    .tag {
+      display: inline-block; font-size: .67rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 4px; margin-top: 5px; letter-spacing: .2px;
+    }
+    .tag-r { background: #FEE2E2; color: var(--red); }
+    .tag-o { background: #E2E8F0; color: var(--muted); }
+    .tag-u { background: #DBEAFE; color: var(--blue); }
+
+    /* callout boxes */
+    .callout {
+      display: flex; gap: 9px; align-items: flex-start;
+      border-radius: 0 8px 8px 0; padding: 10px 13px; margin-top: 12px;
+      font-size: .83rem; line-height: 1.55;
+    }
+    .callout-icon { font-size: .95rem; flex-shrink: 0; padding-top: 1px; }
+    .callout-amber { background: var(--amber-bg); border-left: 3px solid var(--amber); color: #78350F; }
+    .callout-blue  { background: var(--blue-bg);  border-left: 3px solid var(--blue);  color: #1E3A8A; }
+    .callout-green { background: var(--green-bg); border-left: 3px solid var(--green); color: #14532D; }
+
+    /* upload box */
+    .ubox {
+      border: 1.5px dashed #CBD5E0; border-radius: 10px;
+      padding: 13px 14px; margin-top: 10px;
+      display: flex; gap: 12px; background: var(--bg);
+    }
+    .ubox-icon {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: var(--teal-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .ubox-title { font-size: .87rem; font-weight: 700; color: var(--navy); }
+    .ubox-desc  { font-size: .79rem; color: var(--slate); margin-top: 2px; line-height: 1.5; }
+    .ubox-spec  { font-size: .74rem; color: var(--teal-dk); font-weight: 600; margin-top: 4px; }
+
+    /* ── RESULT CARDS ── */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-top: 14px;
+    }
+    @media (max-width: 480px) { .result-grid { grid-template-columns: 1fr; } }
+    .rcard {
+      border-radius: 13px; padding: 18px;
+    }
+    .rcard.ok { background: var(--green-bg); border: 1.5px solid #86EFAC; }
+    .rcard.ko { background: #FFF1F2;         border: 1.5px solid #FECDD3; }
+    .rcard-ico { font-size: 1.6rem; margin-bottom: 8px; }
+    .rcard h3  { font-size: .92rem; font-weight: 700; margin-bottom: 5px; }
+    .rcard.ok h3 { color: var(--green); }
+    .rcard.ko h3 { color: var(--red); }
+    .rcard p { font-size: .82rem; color: var(--slate); line-height: 1.6; }
+
+    /* ── SUPPORT BANNER ── */
+    .support {
+      background: var(--navy-dk); color: #fff;
+      text-align: center; padding: 44px 20px;
+    }
+    .support h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .support p  { color: rgba(255,255,255,.6); font-size: .9rem; margin-bottom: 22px; }
+    .support-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-teal {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--teal); color: var(--navy-dk);
+      font-weight: 700; font-size: .9rem;
+      padding: 12px 22px; border-radius: 10px; text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-teal:hover { background: var(--teal-dk); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1.5px solid rgba(255,255,255,.3); color: #fff;
+      font-size: .9rem; font-weight: 600;
+      padding: 11px 20px; border-radius: 10px; text-decoration: none;
+      transition: border-color .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.65); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dk);
+      border-top: 1px solid rgba(255,255,255,.07);
+      text-align: center; padding: 18px 20px;
+      font-size: .76rem; color: rgba(255,255,255,.38);
+    }
+
+    /* ── MISC ── */
+    .pb48 { padding-bottom: 48px; }
+    .mt14 { margin-top: 14px; }
+    .divider { height: 1px; background: var(--border); margin: 14px 0; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="topnav-brand" href="#">
+    <div class="topnav-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0D1B2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+        <line x1="12" y1="22" x2="12" y2="15.5"/>
+        <polyline points="22 8.5 12 15.5 2 8.5"/>
+      </svg>
+    </div>
+    <span class="topnav-name">Liberix</span>
+  </a>
+  <span class="topnav-tag">KYC Guide</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    คู่มือยืนยันตัวตน (KYC)
+  </div>
+  <h1>วิธีทำ <em>KYC</em><br/>บนระบบ Liberix</h1>
+  <p>แนะนำทีละหน้า บอกว่าแต่ละช่องใส่อะไร อัปโหลดอะไร ใช้เวลาประมาณ 5–10 นาที</p>
+  <a class="hero-btn" href="https://app.liberix.com/update-kyc" target="_blank" rel="noopener">
+    เริ่มทำ KYC เลย →
+  </a>
+</section>
+
+<!-- PHASE STRIP -->
+<div class="phase-strip">
+  <div class="phase-inner">
+    <div class="ph-item"><div class="ph-dot">1</div><span class="ph-lbl">สมัคร<br/>สมาชิก</span></div>
+    <div class="ph-line"></div>
+    <div class="ph-item on"><div class="ph-dot">2</div><span class="ph-lbl">KYC &<br/>เปิดบัญชี</span></div>
+    <div class="ph-line"></div>
+    <div class="ph-item"><div class="ph-dot">3</div><span class="ph-lbl">ขอสินเชื่อ</span></div>
+    <div class="ph-line"></div>
+    <div class="ph-item"><div class="ph-dot">4</div><span class="ph-lbl">วางหลัก<br/>ประกัน</span></div>
+    <div class="ph-line"></div>
+    <div class="ph-item"><div class="ph-dot">5–7</div><span class="ph-lbl">ติดตาม &<br/>ชำระคืน</span></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+<div class="wrap">
+
+  <div class="sec-hd">
+    <span class="sec-chip">Phase 2 — KYC & Activation</span>
+    <h2>กรอกข้อมูลและยืนยันตัวตน</h2>
+    <p>ไปที่ <strong>app.liberix.com/update-kyc</strong> แล้วทำตามขั้นตอนด้านล่าง</p>
+  </div>
+
+  <!-- ───── CARD 1: Personal Information ───── -->
+  <div class="wt">
+    <div class="wt-hd">
+      <div class="wt-num">1</div>
+      <div class="wt-hd-text">
+        <div class="wt-hd-title">ข้อมูลส่วนตัว (Personal Information)</div>
+        <div class="wt-hd-sub">หน้าแรกของฟอร์ม — เลือก Personal แล้วกรอกข้อมูล</div>
+      </div>
+    </div>
+    <div class="wt-body">
+      <div class="wt-img">
+        <img src="images/screen1_crop.png" alt="หน้า Personal Information" loading="lazy" />
+      </div>
+      <div class="wt-ann">
+        <p class="ann-label">แต่ละช่องใส่อะไร</p>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Are you a foreign national?</div>
+            <div class="fr-desc">คนไทยเลือก <strong>No</strong> · ชาวต่างชาติเลือก <strong>Yes</strong></div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Title / First Name / Last Name</div>
+            <div class="fr-desc">คำนำหน้า + ชื่อ + นามสกุล <strong>ภาษาอังกฤษ</strong> ตามบัตรประชาชน</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Phone Number</div>
+            <div class="fr-desc">เบอร์มือถือ — รหัสประเทศ <strong>+66</strong> ถูกเลือกให้อัตโนมัติ ใส่แค่ตัวเลขหลังจาก 0</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Date of Birth</div>
+            <div class="fr-desc">เลือก <strong>ปี → เดือน → วัน</strong> ตามลำดับ ตรงกับวันเกิดในบัตรประชาชน</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Country of Birth / Residency</div>
+            <div class="fr-desc">ค่าเริ่มต้น <strong>Thailand</strong> ทั้งคู่ เปลี่ยนเฉพาะถ้าไม่ตรงกับข้อมูลจริง</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-red"></div>
+          <div>
+            <div class="fr-name">ID Card No.</div>
+            <div class="fr-desc">เลขบัตรประชาชน <strong>13 หลัก</strong> ไม่ต้องใส่ขีดหรือเว้นวรรค</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-amber"></div>
+          <div>
+            <div class="fr-name">Expiry Date</div>
+            <div class="fr-desc">วันหมดอายุบัตรประชาชน ดูได้ที่ <strong>ด้านหน้าบัตร</strong> ด้านล่างขวา</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="callout callout-amber">
+          <span class="callout-icon">💡</span>
+          <span>ชื่อ-นามสกุลต้องเป็น<strong>ภาษาอังกฤษ</strong>และตรงกับบัตรประชาชนเท่านั้น ห้ามใช้ชื่อเล่นหรือชื่อที่ไม่ตรงกับเอกสาร</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── CARD 2: Document Upload ───── -->
+  <div class="wt">
+    <div class="wt-hd">
+      <div class="wt-num">2</div>
+      <div class="wt-hd-text">
+        <div class="wt-hd-title">อัปโหลดเอกสาร (Document Upload)</div>
+        <div class="wt-hd-sub">เลื่อนลงมาในหน้าเดียวกัน — ต้องอัปโหลด 2 ไฟล์</div>
+      </div>
+    </div>
+    <div class="wt-body">
+      <div class="wt-img">
+        <img src="images/screen2_crop.png" alt="หน้าอัปโหลดเอกสาร" loading="lazy" />
+      </div>
+      <div class="wt-ann">
+        <p class="ann-label">ไฟล์ที่ต้องอัปโหลด</p>
+
+        <div class="ubox">
+          <div class="ubox-icon">🪪</div>
+          <div>
+            <div class="ubox-title">ID Card Document</div>
+            <div class="ubox-desc">รูปถ่าย<strong>บัตรประชาชน</strong> — ถ่ายให้เห็นหน้า-หลังชัดเจน ตัวเลขและรูปภาพอ่านได้ครบ ไม่มีส่วนถูกตัด</div>
+            <div class="ubox-spec">JPEG · PNG · PDF &nbsp;|&nbsp; ขนาดไม่เกิน 50 MB</div>
+          </div>
+        </div>
+
+        <div class="ubox mt14">
+          <div class="ubox-icon">🤳</div>
+          <div>
+            <div class="ubox-title">Selfie with Your Identity Document</div>
+            <div class="ubox-desc">ถ่ายรูป<strong>ตัวเองพร้อมถือบัตรประชาชน</strong> ให้เห็นใบหน้าและข้อมูลบัตรชัดเจนในภาพเดียวกัน</div>
+            <div class="ubox-spec">JPEG · PNG · PDF &nbsp;|&nbsp; ขนาดไม่เกิน 50 MB</div>
+          </div>
+        </div>
+
+        <div class="callout callout-amber mt14">
+          <span class="callout-icon">⚠️</span>
+          <span>ภาพต้องคมชัด ไม่เบลอ แสงสว่างเพียงพอ ห้ามสวมหมวกหรือแว่นกันแดด และห้ามตัดต่อภาพใด ๆ</span>
+        </div>
+
+        <div class="callout callout-blue mt14">
+          <span class="callout-icon">📎</span>
+          <span>กดปุ่ม <strong>"Browse File"</strong> เพื่อเลือกไฟล์ หรือลากไฟล์มาวางในกรอบประได้เลย</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── CARD 3: Registered Address ───── -->
+  <div class="wt">
+    <div class="wt-hd">
+      <div class="wt-num">3</div>
+      <div class="wt-hd-text">
+        <div class="wt-hd-title">ที่อยู่ตามทะเบียนบ้าน (Registered Address)</div>
+        <div class="wt-hd-sub">เลื่อนลงมาในหน้าเดียวกัน</div>
+      </div>
+    </div>
+    <div class="wt-body">
+      <div class="wt-img">
+        <img src="images/screen3_crop.png" alt="หน้ากรอกที่อยู่" loading="lazy" />
+      </div>
+      <div class="wt-ann">
+        <p class="ann-label">ที่อยู่ตามทะเบียนบ้าน</p>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">House No.</div>
+            <div class="fr-desc">บ้านเลขที่ตามทะเบียนบ้าน</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-amber"></div>
+          <div>
+            <div class="fr-name">Moo / Building/Village / Soi / Road</div>
+            <div class="fr-desc">หมู่ · ชื่อหมู่บ้านหรืออาคาร · ซอย · ถนน (กรอกเฉพาะที่มี)</div>
+            <span class="tag tag-o">ไม่บังคับ</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">City → District → Sub-district</div>
+            <div class="fr-desc">เลือกจาก dropdown ตามลำดับ <strong>จังหวัด → อำเภอ → ตำบล</strong></div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Postal Code</div>
+            <div class="fr-desc">รหัสไปรษณีย์ 5 หลัก (กรอกอัตโนมัติหลังเลือก Sub-district)</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <p class="ann-label">ที่อยู่ปัจจุบัน (Current Address)</p>
+
+        <div class="callout callout-blue">
+          <span class="callout-icon">☑️</span>
+          <span>ถ้าที่อยู่ปัจจุบันเหมือนกับทะเบียนบ้าน ให้ติ๊ก <strong>"Use same as registered address"</strong> ระบบจะคัดลอกให้อัตโนมัติ</span>
+        </div>
+
+        <div class="callout callout-amber mt14">
+          <span class="callout-icon">💡</span>
+          <span>ถ้าที่อยู่ปัจจุบันต่างกัน ให้กรอกที่อยู่จริงที่สามารถติดต่อได้</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── CARD 4: Occupation ───── -->
+  <div class="wt">
+    <div class="wt-hd">
+      <div class="wt-num">4</div>
+      <div class="wt-hd-text">
+        <div class="wt-hd-title">ข้อมูลอาชีพและรายได้ (Occupation Information)</div>
+        <div class="wt-hd-sub">เลื่อนลงมาในหน้าเดียวกัน</div>
+      </div>
+    </div>
+    <div class="wt-body">
+      <div class="wt-img">
+        <img src="images/screen4_crop.png" alt="หน้ากรอกข้อมูลอาชีพ" loading="lazy" />
+      </div>
+      <div class="wt-ann">
+        <p class="ann-label">แต่ละช่องใส่อะไร</p>
+
+        <div class="fr">
+          <div class="fr-dot c-red"></div>
+          <div>
+            <div class="fr-name">Are you a politically exposed person (PEP)?</div>
+            <div class="fr-desc">บุคคลที่มีตำแหน่งทางการเมืองหรือสาธารณะสำคัญ เช่น นักการเมือง ผู้บริหารรัฐ<br/>ผู้ใช้ทั่วไปเลือก <strong>No</strong></div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Occupation</div>
+            <div class="fr-desc">เลือกอาชีพหลักจาก dropdown ที่ตรงกับของคุณมากที่สุด</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Business Type</div>
+            <div class="fr-desc">ประเภทธุรกิจหรืออุตสาหกรรมที่คุณทำงานอยู่</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-amber"></div>
+          <div>
+            <div class="fr-name">Company/Workplace Name</div>
+            <div class="fr-desc">ชื่อบริษัทหรือสถานที่ทำงาน ถ้าเป็นฟรีแลนซ์หรือเจ้าของกิจการใส่ชื่อกิจการ</div>
+            <span class="tag tag-o">ไม่บังคับ</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-teal"></div>
+          <div>
+            <div class="fr-name">Monthly Income</div>
+            <div class="fr-desc">เลือกช่วงรายได้เฉลี่ยต่อเดือนที่ใกล้เคียงที่สุด</div>
+            <span class="tag tag-r">จำเป็น</span>
+          </div>
+        </div>
+
+        <div class="callout callout-blue mt14">
+          <span class="callout-icon">🏢</span>
+          <span>ส่วน <strong>Work Address</strong> ด้านล่าง กรอกที่อยู่สถานที่ทำงาน ถ้า Work from Home ใส่ที่อยู่บ้านได้เลย</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── CARD 5: Work Address + Submit ───── -->
+  <div class="wt">
+    <div class="wt-hd">
+      <div class="wt-num">5</div>
+      <div class="wt-hd-text">
+        <div class="wt-hd-title">ที่อยู่ทำงาน และกด Continue</div>
+        <div class="wt-hd-sub">ขั้นตอนสุดท้ายก่อนส่งข้อมูล</div>
+      </div>
+    </div>
+    <div class="wt-body">
+      <div class="wt-img">
+        <img src="images/screen5_crop.png" alt="หน้ากรอกที่อยู่ทำงานและ submit" loading="lazy" />
+      </div>
+      <div class="wt-ann">
+        <p class="ann-label">ที่อยู่ทำงาน (Work Address)</p>
+
+        <div class="fr">
+          <div class="fr-dot c-amber"></div>
+          <div>
+            <div class="fr-name">House No. / Moo / Building</div>
+            <div class="fr-desc">บ้านเลขที่ · หมู่ · ชื่ออาคารของสถานที่ทำงาน</div>
+            <span class="tag tag-o">ไม่บังคับ</span>
+          </div>
+        </div>
+
+        <div class="fr">
+          <div class="fr-dot c-amber"></div>
+          <div>
+            <div class="fr-name">Soi / Road / City / District / Sub-district / Postal Code</div>
+            <div class="fr-desc">กรอกที่อยู่สถานที่ทำงาน เลือก dropdown ตามลำดับเหมือนที่อยู่บ้าน</div>
+            <span class="tag tag-o">ไม่บังคับ</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <p class="ann-label">ส่งข้อมูล</p>
+
+        <div class="callout callout-green">
+          <span class="callout-icon">✅</span>
+          <span>ตรวจสอบข้อมูลทั้งหมดให้ถูกต้องครบถ้วน แล้วกดปุ่ม <strong>"Continue"</strong> สีเขียวด้านล่างสุด เพื่อส่งข้อมูลให้ทีมงาน Liberix ตรวจสอบ</span>
+        </div>
+
+        <div class="callout callout-amber mt14">
+          <span class="callout-icon">⏱️</span>
+          <span>หลังส่งแล้ว ทีมงานจะตรวจสอบภายใน <strong>1–3 วันทำการ</strong> และแจ้งผลทาง <strong>อีเมล</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULT ── -->
+  <div class="pb48">
+    <div class="sec-hd" style="padding-top:12px">
+      <span class="sec-chip">ผลการตรวจสอบ</span>
+      <h2>หลังจากส่งข้อมูลแล้ว</h2>
+      <p>คุณจะได้รับอีเมลแจ้งผลภายใน 1–3 วันทำการ</p>
+    </div>
+    <div class="result-grid">
+      <div class="rcard ok">
+        <div class="rcard-ico">✅</div>
+        <h3>อนุมัติ (Approved)</h3>
+        <p>บัญชีเปิดใช้งานแล้ว สามารถเข้าสู่ระบบและเริ่มขอสินเชื่อได้ทันที</p>
+      </div>
+      <div class="rcard ko">
+        <div class="rcard-ico">❌</div>
+        <h3>ปฏิเสธ (Rejected)</h3>
+        <p>จะได้รับอีเมลแจ้งเหตุผล เช่น ภาพไม่ชัด หรือข้อมูลไม่ตรง — แก้ไขและส่งใหม่ได้เลย</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- SUPPORT -->
+<div class="support">
+  <h2>ต้องการความช่วยเหลือ?</h2>
+  <p>ทีมงาน Liberix พร้อมช่วยเหลือคุณตลอดเวลา</p>
+  <div class="support-btns">
+    <a class="btn-teal" href="https://app.liberix.com/update-kyc" target="_blank" rel="noopener">เริ่มทำ KYC →</a>
+    <a class="btn-ghost" href="mailto:support@liberix.com">📧 ติดต่อ support</a>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  &copy; 2025 Liberix · เอกสารนี้จัดทำเพื่อแนะนำการใช้งานระบบเท่านั้น
+</footer>
+
+</body>
+</html>
